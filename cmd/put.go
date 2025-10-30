@@ -14,7 +14,7 @@ import (
 // putCmd represents the put command
 var putCmd = &cobra.Command{
 	Use:   "put",
-	Short: "rename channels on discord according to the channels.json file",
+	Short: "rename channels on discord according to the channels_new.json file",
 	Long:  ``,
 	Run:   put,
 }
@@ -34,7 +34,7 @@ func init() {
 
 	// Cobra supports local flags which will only run when this command
 	// is called directly, e.g.:
-	putCmd.Flags().StringVarP(&jsonPath, "jsonPath", "p", "channels.json", "Path to edited channels.json")
+	putCmd.Flags().StringVarP(&jsonPath, "jsonPath", "p", "channels_new.json", "Path to edited channels_new.json")
 	putCmd.Flags().BoolVarP(&dryRun, "dryRun", "d", true, "Dry run (log what would change, do not apply)")
 	putCmd.Flags().IntVarP(&delayMs, "delayMs", "m", 600, "Delay (ms) between edits to be gentle on rate limits")
 }
@@ -59,7 +59,7 @@ func put(cmd *cobra.Command, args []string) {
 		log.Fatalf("parse %s: %v", jsonPath, err)
 	}
 	if desired.GuildID == "" {
-		log.Fatal("channels.json missing guild_id")
+		log.Fatal("channels_new.json missing guild_id")
 	}
 
 	// Build desired names map: channelID -> desiredName
